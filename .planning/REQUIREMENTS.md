@@ -123,13 +123,55 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (Populated by roadmapper) | | |
+| FOUN-01 | Phase 1 | Pending |
+| FOUN-02 | Phase 1 | Pending |
+| FOUN-03 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Pending |
+| PIPE-01 | Phase 2 | Pending |
+| PIPE-02 | Phase 2 | Pending |
+| PIPE-03 | Phase 2 | Pending |
+| PIPE-04 | Phase 2 | Pending |
+| PIPE-05 | Phase 2 | Pending |
+| ENGD-01 | Phase 2 | Pending |
+| ENGD-02 | Phase 2 | Pending |
+| ENGD-03 | Phase 2 | Pending |
+| ENGD-04 | Phase 2 | Pending |
+| ENGD-05 | Phase 2 | Pending |
+| IMGM-01 | Phase 3 | Pending |
+| IMGM-02 | Phase 3 | Pending |
+| IMGM-03 | Phase 3 | Pending |
+| IMGM-04 | Phase 3 | Pending |
+| IMGM-05 | Phase 3 | Pending |
+| IMGM-06 | Phase 3 | Pending |
+| IMGM-07 | Phase 3 | Pending |
+| FINC-01 | Phase 4 | Pending |
+| FINC-02 | Phase 4 | Pending |
+| FINC-03 | Phase 4 | Pending |
+| FINC-04 | Phase 4 | Pending |
+| CSED-01 | Phase 5 | Pending |
+| CSED-02 | Phase 5 | Pending |
+| CSED-03 | Phase 5 | Pending |
+| CSED-04 | Phase 5 | Pending |
+| CSED-05 | Phase 5 | Pending |
+| CSED-06 | Phase 5 | Pending |
+| CSED-07 | Phase 5 | Pending |
+| PUBL-01 | Phase 6 | Pending |
+| PUBL-02 | Phase 6 | Pending |
+| PUBL-03 | Phase 6 | Pending |
+| RESP-01 | Phase 7 | Pending |
+| RESP-02 | Phase 7 | Pending |
+| RESP-03 | Phase 7 | Pending |
+| RESP-04 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 35 total
-- Mapped to phases: 0
-- Unmapped: 35
+- v1 requirements: 43 total
+- Mapped to phases: 43
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-04*
-*Last updated: 2026-03-04 after initial definition*
+*Last updated: 2026-03-04 — traceability populated by roadmapper*
