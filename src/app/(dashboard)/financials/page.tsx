@@ -1,6 +1,15 @@
+import { getCurrentUser } from "@/lib/auth/roles";
+import { redirect } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 
-export default function FinancialsPage() {
+export default async function FinancialsPage() {
+  const user = await getCurrentUser();
+
+  // Server-side role check — non-admins cannot access
+  if (!user || user.role !== "admin") {
+    redirect("/");
+  }
+
   return (
     <div>
       <h1 className="mb-6 text-2xl font-semibold">Financials</h1>
