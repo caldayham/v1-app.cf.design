@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Pipeline & Engagement** - Kanban board with 6-stage drag-and-drop and full engagement detail view
 - [ ] **Phase 3: Image Management** - Bulk photo upload, tagging, and virtualized gallery for 200+ images
 - [x] **Phase 4: Financial Tracking** - Per-project transaction log and P&L summary with precise decimal arithmetic (completed 2026-03-05)
-- [ ] **Phase 5: Case Study Builder** - Block-based editor with versioned JSONB content, image browsing, and draft save
+- [x] **Phase 5: Case Study Builder** - Block-based editor with versioned JSONB content, image browsing, and draft save (completed 2026-03-05)
 - [ ] **Phase 6: Publishing** - Draft-to-published workflow with ISR revalidation to cf.design public site
 - [ ] **Phase 7: Mobile Polish** - Mobile UX hardening across all primary workflows
 
@@ -112,6 +112,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Pipeline & Engagement | 0/TBD | Not started | - |
 | 3. Image Management | 0/TBD | Not started | - |
 | 4. Financial Tracking | 0/TBD | Complete    | 2026-03-05 |
-| 5. Case Study Builder | 0/TBD | Not started | - |
+| 5. Case Study Builder | 0/TBD | Complete    | 2026-03-05 |
 | 6. Publishing | 0/TBD | Not started | - |
 | 7. Mobile Polish | 0/TBD | Not started | - |
