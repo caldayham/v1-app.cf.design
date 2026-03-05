@@ -4,18 +4,24 @@ import { StageSelector } from "./stage-selector";
 import { ActivityTimeline } from "./activity-timeline";
 import { ContactEditor } from "./contact-editor";
 import { NoteInput } from "./note-input";
+import { EngagementImagesSection } from "@/components/images/engagement-images-section";
 import { STAGE_LABELS } from "@/types/pipeline";
 import type { EngagementWithContact, TimelineEvent } from "@/types/pipeline";
 import type { EngagementStage } from "@/types/database";
+import type { EngagementImage } from "@/types/images";
 
 interface EngagementDetailProps {
   engagement: EngagementWithContact;
   events: TimelineEvent[];
+  images: EngagementImage[];
+  imageCount: number;
 }
 
 export function EngagementDetail({
   engagement,
   events,
+  images,
+  imageCount,
 }: EngagementDetailProps) {
   const contact = engagement.contacts?.[0];
 
@@ -122,6 +128,11 @@ export function EngagementDetail({
       <div className="min-w-0 flex-1">
         <div className="space-y-6">
           <NoteInput engagementId={engagement.id} />
+          <EngagementImagesSection
+            engagementId={engagement.id}
+            images={images}
+            imageCount={imageCount}
+          />
           <ActivityTimeline events={events} />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEngagementById, getTimelineEvents } from "@/lib/pipeline/queries";
+import { getEngagementImages, getImageCount } from "@/lib/images/queries";
 import { EngagementDetail } from "@/components/pipeline/engagement-detail";
 import { ArrowLeft } from "lucide-react";
 
@@ -13,11 +14,15 @@ export default async function EngagementDetailPage({
 
   let engagement;
   let events;
+  let images;
+  let imageCount;
 
   try {
-    [engagement, events] = await Promise.all([
+    [engagement, events, images, imageCount] = await Promise.all([
       getEngagementById(id),
       getTimelineEvents(id),
+      getEngagementImages(id),
+      getImageCount(id),
     ]);
   } catch {
     notFound();
@@ -33,7 +38,12 @@ export default async function EngagementDetailPage({
         Back to Pipeline
       </Link>
 
-      <EngagementDetail engagement={engagement} events={events} />
+      <EngagementDetail
+        engagement={engagement}
+        events={events}
+        images={images}
+        imageCount={imageCount}
+      />
     </div>
   );
 }
