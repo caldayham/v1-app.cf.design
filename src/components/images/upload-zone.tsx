@@ -2,6 +2,19 @@
 
 import { useState, useCallback, useRef } from "react";
 import imageCompression from "browser-image-compression";
+import exifr from "exifr";
+
+async function extractExifDate(file: File): Promise<string | null> {
+  try {
+    const exif = await exifr.parse(file, ["DateTimeOriginal"]);
+    if (exif?.DateTimeOriginal instanceof Date) {
+      return exif.DateTimeOriginal.toISOString();
+    }
+  } catch {
+    // Non-fatal: image has no EXIF or EXIF is malformed (screenshots, PNGs, diagrams)
+  }
+  return null;
+}
 import { Upload, Camera, ImageIcon } from "lucide-react";
 import { TagSelector } from "./tag-selector";
 import { UploadProgress } from "./upload-progress";
@@ -51,7 +64,9 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
   const processFile = useCallback(
     async (
       item: UploadItem
-    ): Promise<{ path: string; filename: string } | null> => {
+    ): Promise<{ path: string; filename: string; takenAt: string | null } | null> => {
+      // Extract EXIF from original file BEFORE compression (compression strips EXIF)
+      const takenAt = await extractExifDate(item.file);
       updateItemStatus(item.id, "resizing");
       try {
         const resized = await imageCompression(item.file, {
@@ -62,7 +77,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
         updateItemStatus(item.id, "uploading");
         const path = await uploadImageToStorage(resized, engagementId);
         updateItemStatus(item.id, "complete");
-        return { path, filename: item.file.name };
+        return { path, filename: item.file.name, takenAt };
       } catch (err) {
         updateItemStatus(
           item.id,
@@ -83,7 +98,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
 
     // Queue-based pool with 3 concurrent workers
     const queue = [...pendingItems];
-    const results: ({ path: string; filename: string } | null)[] = [];
+    const results: ({ path: string; filename: string; takenAt: string | null } | null)[] = [];
 
     async function worker() {
       while (queue.length > 0) {
@@ -99,7 +114,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
 
     // Insert records for successful uploads
     const successful = results.filter(
-      (r): r is { path: string; filename: string } => r !== null
+      (r): r is { path: string; filename: string; takenAt: string | null } => r !== null
     );
     if (successful.length > 0) {
       try {
@@ -109,6 +124,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
             storage_path: s.path,
             filename: s.filename,
             tags: selectedTags,
+            taken_at: s.takenAt,
           }))
         );
       } catch {
@@ -135,6 +151,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
               storage_path: result.path,
               filename: result.filename,
               tags: selectedTags,
+              taken_at: result.takenAt,
             },
           ]);
           onUploadComplete?.();

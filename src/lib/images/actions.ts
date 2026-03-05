@@ -7,7 +7,7 @@ import type { ImageTag } from "@/types/images";
 
 export async function insertImageRecords(
   engagementId: string,
-  images: { storage_path: string; filename: string; tags: ImageTag[] }[]
+  images: { storage_path: string; filename: string; tags: ImageTag[]; taken_at?: string | null }[]
 ) {
   const user = await requireAuth();
   const supabase = await createClient();
@@ -18,6 +18,7 @@ export async function insertImageRecords(
     filename: img.filename,
     tags: img.tags,
     uploaded_by: user.id,
+    ...(img.taken_at != null ? { taken_at: img.taken_at } : {}),
   }));
 
   const { error } = await supabase.from("engagement_images").insert(records);
