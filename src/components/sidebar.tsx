@@ -20,7 +20,7 @@ export function Sidebar({ user }: SidebarProps) {
       {/* Mobile hamburger button */}
       <button
         onClick={() => setMobileOpen(true)}
-        className="fixed left-4 top-4 z-40 rounded-md bg-[#121212] p-2 text-white lg:hidden"
+        className="fixed left-4 top-4 z-40 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-[#121212] text-white lg:hidden"
         aria-label="Open navigation"
       >
         <Menu className="h-5 w-5" />
@@ -45,7 +45,7 @@ export function Sidebar({ user }: SidebarProps) {
           <span className="text-lg font-semibold text-white">CF Design</span>
           <button
             onClick={() => setMobileOpen(false)}
-            className="text-gray-400 hover:text-white lg:hidden"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center text-gray-400 hover:text-white lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
