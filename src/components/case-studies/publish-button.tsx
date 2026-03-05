@@ -90,7 +90,9 @@ export function PublishButton({ caseStudyId, status, onSave }: PublishButtonProp
         : undefined;
 
       setToast({
-        message: "Published successfully!",
+        message: result.revalidated
+          ? "Published successfully!"
+          : "Published — but the live page may take longer to update (revalidation did not confirm).",
         link: liveLink,
       });
 
@@ -107,9 +109,13 @@ export function PublishButton({ caseStudyId, status, onSave }: PublishButtonProp
   const handleUnpublish = async () => {
     setIsLoading(true);
     try {
-      await unpublishCaseStudy(caseStudyId);
+      const result = await unpublishCaseStudy(caseStudyId);
       setIsOpen(false);
-      setToast({ message: "Unpublished — reverted to draft" });
+      setToast({
+        message: result.revalidated
+          ? "Unpublished — reverted to draft"
+          : "Unpublished — but the live page may take longer to update (revalidation did not confirm).",
+      });
       router.refresh();
     } catch (err) {
       setToast({
