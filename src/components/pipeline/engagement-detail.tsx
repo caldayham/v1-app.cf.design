@@ -2,10 +2,11 @@
 
 import { StageSelector } from "./stage-selector";
 import { ActivityTimeline } from "./activity-timeline";
+import { ContactEditor } from "./contact-editor";
+import { NoteInput } from "./note-input";
 import { STAGE_LABELS } from "@/types/pipeline";
 import type { EngagementWithContact, TimelineEvent } from "@/types/pipeline";
 import type { EngagementStage } from "@/types/database";
-import { Mail, Phone, MapPin, User } from "lucide-react";
 
 interface EngagementDetailProps {
   engagement: EngagementWithContact;
@@ -42,30 +43,10 @@ export function EngagementDetail({
           )}
 
           {contact ? (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm">
-                <User className="h-4 w-4 text-gray-400" />
-                <span>{contact.name}</span>
-              </div>
-              {contact.email && (
-                <div className="flex items-center gap-2 text-sm">
-                  <Mail className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-600">{contact.email}</span>
-                </div>
-              )}
-              {contact.phone && (
-                <div className="flex items-center gap-2 text-sm">
-                  <Phone className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-600">{contact.phone}</span>
-                </div>
-              )}
-              {contact.address && (
-                <div className="flex items-center gap-2 text-sm">
-                  <MapPin className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-600">{contact.address}</span>
-                </div>
-              )}
-            </div>
+            <ContactEditor
+              contact={contact}
+              engagementId={engagement.id}
+            />
           ) : (
             <p className="text-sm text-gray-400">No contact info</p>
           )}
@@ -140,7 +121,7 @@ export function EngagementDetail({
       {/* Main area */}
       <div className="min-w-0 flex-1">
         <div className="space-y-6">
-          {/* Note input placeholder — wired in Plan 05 */}
+          <NoteInput engagementId={engagement.id} />
           <ActivityTimeline events={events} />
         </div>
       </div>
