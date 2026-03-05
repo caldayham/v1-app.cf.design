@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-05T18:03:53.771Z"
+status: executing
+last_updated: "2026-03-05T19:14:00Z"
 progress:
-  total_phases: 7
+  total_phases: 9
   completed_phases: 7
-  total_plans: 32
-  completed_plans: 32
+  total_plans: 34
+  completed_plans: 33
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-04)
 
 **Core value:** Effortless project capture so that when a project completes, the case study and financials are already there
-**Current focus:** Phase 1 — Foundation (executing)
+**Current focus:** Phase 8 — Publishing & Image Fixes (executing)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation)
-Plan: 5 of 5 in current phase
-Status: All plans executed, pending verification
-Last activity: 2026-03-04 — Phase 1 execution complete
+Phase: 8 of 9 (Publishing & Image Fixes)
+Plan: 1 of 2 in current phase — COMPLETE
+Status: Executing Phase 8, plan 01 complete
+Last activity: 2026-03-05 — Phase 8 plan 01 executed (revalidation toasts + EXIF extraction)
 
-Progress: [██████████] 100% (plans executed)
+Progress: [█████████░] ~97% (plans executed)
 
 ## Performance Metrics
 
@@ -41,9 +41,10 @@ Progress: [██████████] 100% (plans executed)
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 5/5 | ~20min | ~4min |
+| 8 | 1/2 | ~2min | ~2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01, 01-02, 01-03, 01-04, 01-05
+- Last plans: 07-03, 07-04, 08-01
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -61,6 +62,9 @@ Recent decisions affecting current work:
 - Financials: All monetary columns must be `NUMERIC(12,2)`; aggregate in SQL, never JavaScript
 - Foundation: Next.js 16.1.6 used (latest available), middleware deprecation warning noted (renamed to "proxy")
 - Foundation: Tailwind v4 uses CSS-based theming (no config file)
+- Publishing (08-01): Extract EXIF from original File before imageCompression — compression strips EXIF
+- Publishing (08-01): Use `!= null` (not truthy) in taken_at spread to correctly handle edge cases
+- Publishing (08-01): exifr chosen for EXIF parsing — lightweight, browser-compatible, graceful error handling
 
 ### Pending Todos
 
@@ -76,6 +80,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-03-04
-Stopped at: Phase 1 all 5 plans executed. Pending verification.
+Last session: 2026-03-05
+Stopped at: Phase 8 plan 01 executed. 1 plan remaining in Phase 8 (08-02).
 Resume file: None

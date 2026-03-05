@@ -44,7 +44,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **IMGM-03**: User can tag photos with categories (before, during, after, detail, overview, diagram, client-facing)
 - [ ] **IMGM-04**: User can view a gallery of all photos for an engagement with thumbnail grid
 - [ ] **IMGM-05**: User can filter gallery by tag
-- [ ] **IMGM-06**: Photos are sorted by upload date / photo taken date
+- [x] **IMGM-06**: Photos are sorted by upload date / photo taken date
 - [ ] **IMGM-07**: Gallery handles 200+ images per project without performance degradation
 
 ### Financial Tracking
@@ -66,9 +66,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Publishing
 
-- [ ] **PUBL-01**: Admin can publish a case study, which saves content to Supabase and triggers ISR revalidation on cf.design
+- [x] **PUBL-01**: Admin can publish a case study, which saves content to Supabase and triggers ISR revalidation on cf.design
 - [ ] **PUBL-02**: Published case studies appear as statically generated pages on cf.design with full SEO (meta tags, structured data)
-- [ ] **PUBL-03**: Admin can unpublish a case study (reverts to draft, triggers revalidation)
+- [x] **PUBL-03**: Admin can unpublish a case study (reverts to draft, triggers revalidation)
 
 ### Responsive Design
 
@@ -146,7 +146,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IMGM-03 | Phase 3 | Pending |
 | IMGM-04 | Phase 3 | Pending |
 | IMGM-05 | Phase 3 | Pending |
-| IMGM-06 | Phase 8 | Pending |
+| IMGM-06 | Phase 8 | Complete |
 | IMGM-07 | Phase 3 | Pending |
 | FINC-01 | Phase 4 | Pending |
 | FINC-02 | Phase 4 | Pending |
@@ -159,9 +159,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CSED-05 | Phase 5 | Pending |
 | CSED-06 | Phase 5 | Pending |
 | CSED-07 | Phase 5 | Pending |
-| PUBL-01 | Phase 8 | Pending |
+| PUBL-01 | Phase 8 | Complete |
 | PUBL-02 | Phase 6 | Pending |
-| PUBL-03 | Phase 8 | Pending |
+| PUBL-03 | Phase 8 | Complete |
 | RESP-01 | Phase 9 | Pending |
 | RESP-02 | Phase 9 | Pending |
 | RESP-03 | Phase 9 | Pending |

@@ -112,7 +112,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. PublishButton surfaces revalidation failures to the user (no silent success when ISR fails)
   2. Image upload extracts EXIF taken_at date so photos sort by actual capture date
   3. Phase 6 VERIFICATION.md exists confirming PUBL-01, PUBL-03 pass
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 - [ ] 08-01-PLAN.md — ISR revalidation error surfacing + EXIF taken_at extraction
 - [ ] 08-02-PLAN.md — Phase 6 formal verification (PUBL-01, PUBL-03)
 
@@ -140,5 +140,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 5. Case Study Builder | 0/TBD | Complete    | 2026-03-05 |
 | 6. Publishing | 0/TBD | Not started | - |
 | 7. Mobile Polish | 0/TBD | Complete    | 2026-03-05 |
-| 8. Publishing & Image Fixes | 0/TBD | Not started | - |
+| 8. Publishing & Image Fixes | 1/2 | In Progress|  |
 | 9. Mobile Verification | 0/TBD | Not started | - |
