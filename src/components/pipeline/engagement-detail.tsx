@@ -5,16 +5,21 @@ import { ActivityTimeline } from "./activity-timeline";
 import { ContactEditor } from "./contact-editor";
 import { NoteInput } from "./note-input";
 import { EngagementImagesSection } from "@/components/images/engagement-images-section";
+import { EngagementFinancialsSection } from "@/components/financials/engagement-financials-section";
 import { STAGE_LABELS } from "@/types/pipeline";
 import type { EngagementWithContact, TimelineEvent } from "@/types/pipeline";
 import type { EngagementStage } from "@/types/database";
 import type { EngagementImage } from "@/types/images";
+import type { Transaction, PLSummary } from "@/types/financials";
 
 interface EngagementDetailProps {
   engagement: EngagementWithContact;
   events: TimelineEvent[];
   images: EngagementImage[];
   imageCount: number;
+  transactions: Transaction[];
+  financials: PLSummary;
+  userRole: string;
 }
 
 export function EngagementDetail({
@@ -22,6 +27,9 @@ export function EngagementDetail({
   events,
   images,
   imageCount,
+  transactions,
+  financials,
+  userRole,
 }: EngagementDetailProps) {
   const contact = engagement.contacts?.[0];
 
@@ -132,6 +140,12 @@ export function EngagementDetail({
             engagementId={engagement.id}
             images={images}
             imageCount={imageCount}
+          />
+          <EngagementFinancialsSection
+            engagementId={engagement.id}
+            transactions={transactions}
+            financials={financials}
+            userRole={userRole}
           />
           <ActivityTimeline events={events} />
         </div>

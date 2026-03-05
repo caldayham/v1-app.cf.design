@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEngagementById, getTimelineEvents } from "@/lib/pipeline/queries";
 import { getEngagementImages, getImageCount } from "@/lib/images/queries";
+import { getTransactions, getEngagementFinancials } from "@/lib/financials/queries";
+import { getCurrentUser } from "@/lib/auth/roles";
 import { EngagementDetail } from "@/components/pipeline/engagement-detail";
 import { ArrowLeft } from "lucide-react";
 
@@ -16,14 +18,21 @@ export default async function EngagementDetailPage({
   let events;
   let images;
   let imageCount;
+  let transactions;
+  let financials;
+  let user;
 
   try {
-    [engagement, events, images, imageCount] = await Promise.all([
-      getEngagementById(id),
-      getTimelineEvents(id),
-      getEngagementImages(id),
-      getImageCount(id),
-    ]);
+    [engagement, events, images, imageCount, transactions, financials, user] =
+      await Promise.all([
+        getEngagementById(id),
+        getTimelineEvents(id),
+        getEngagementImages(id),
+        getImageCount(id),
+        getTransactions(id),
+        getEngagementFinancials(id),
+        getCurrentUser(),
+      ]);
   } catch {
     notFound();
   }
@@ -43,6 +52,9 @@ export default async function EngagementDetailPage({
         events={events}
         images={images}
         imageCount={imageCount}
+        transactions={transactions}
+        financials={financials}
+        userRole={user?.role ?? "team_member"}
       />
     </div>
   );
