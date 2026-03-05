@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-last_updated: "2026-03-05T19:14:00Z"
+status: unknown
+last_updated: "2026-03-05T19:17:29.490Z"
 progress:
   total_phases: 9
-  completed_phases: 7
+  completed_phases: 8
   total_plans: 34
-  completed_plans: 33
+  completed_plans: 34
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-04)
 
 **Core value:** Effortless project capture so that when a project completes, the case study and financials are already there
-**Current focus:** Phase 8 — Publishing & Image Fixes (executing)
+**Current focus:** Phase 8 — Publishing & Image Fixes (COMPLETE)
 
 ## Current Position
 
-Phase: 8 of 9 (Publishing & Image Fixes)
-Plan: 1 of 2 in current phase — COMPLETE
-Status: Executing Phase 8, plan 01 complete
-Last activity: 2026-03-05 — Phase 8 plan 01 executed (revalidation toasts + EXIF extraction)
+Phase: 8 of 9 (Publishing & Image Fixes) — COMPLETE
+Plan: 2 of 2 in current phase — COMPLETE
+Status: Phase 8 complete. Next: Phase 9 (final phase)
+Last activity: 2026-03-05 — Phase 8 plan 02 executed (Phase 6 VERIFICATION.md — PUBL-01, PUBL-03 PASS)
 
-Progress: [█████████░] ~97% (plans executed)
+Progress: [██████████] ~100% (plans executed)
 
 ## Performance Metrics
 
@@ -41,13 +41,14 @@ Progress: [█████████░] ~97% (plans executed)
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 5/5 | ~20min | ~4min |
-| 8 | 1/2 | ~2min | ~2min |
+| 8 | 2/2 | ~4min | ~2min |
 
 **Recent Trend:**
 - Last plans: 07-03, 07-04, 08-01
 - Trend: Consistent
 
 *Updated after each plan completion*
+| Phase 08-publishing-image-fixes P02 | 2 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,7 @@ Recent decisions affecting current work:
 - Publishing (08-01): Extract EXIF from original File before imageCompression — compression strips EXIF
 - Publishing (08-01): Use `!= null` (not truthy) in taken_at spread to correctly handle edge cases
 - Publishing (08-01): exifr chosen for EXIF parsing — lightweight, browser-compatible, graceful error handling
+- [Phase 08-publishing-image-fixes]: PUBL-02 excluded from Phase 8 verification scope — requires public site codebase inspection, not admin app
 
 ### Pending Todos
 
@@ -81,5 +83,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-03-05
-Stopped at: Phase 8 plan 01 executed. 1 plan remaining in Phase 8 (08-02).
+Stopped at: Phase 8 complete (08-02 executed). Phase 8 all plans done. Ready for Phase 9.
 Resume file: None

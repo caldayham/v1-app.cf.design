@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Case Study Builder** - Block-based editor with versioned JSONB content, image browsing, and draft save (completed 2026-03-05)
 - [ ] **Phase 6: Publishing** - Draft-to-published workflow with ISR revalidation to cf.design public site
 - [x] **Phase 7: Mobile Polish** - Mobile UX hardening across all primary workflows (completed 2026-03-05)
-- [ ] **Phase 8: Publishing & Image Fixes** - Fix ISR revalidation error handling and add EXIF taken_at extraction, verify Phase 6
+- [x] **Phase 8: Publishing & Image Fixes** - Fix ISR revalidation error handling and add EXIF taken_at extraction, verify Phase 6 (completed 2026-03-05)
 - [ ] **Phase 9: Mobile Verification** - Formal verification of Phase 7 mobile requirements
 
 ## Phase Details
@@ -112,7 +112,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. PublishButton surfaces revalidation failures to the user (no silent success when ISR fails)
   2. Image upload extracts EXIF taken_at date so photos sort by actual capture date
   3. Phase 6 VERIFICATION.md exists confirming PUBL-01, PUBL-03 pass
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 - [ ] 08-01-PLAN.md — ISR revalidation error surfacing + EXIF taken_at extraction
 - [ ] 08-02-PLAN.md — Phase 6 formal verification (PUBL-01, PUBL-03)
 
@@ -140,5 +140,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 5. Case Study Builder | 0/TBD | Complete    | 2026-03-05 |
 | 6. Publishing | 0/TBD | Not started | - |
 | 7. Mobile Polish | 0/TBD | Complete    | 2026-03-05 |
-| 8. Publishing & Image Fixes | 1/2 | In Progress|  |
+| 8. Publishing & Image Fixes | 2/2 | Complete   | 2026-03-05 |
 | 9. Mobile Verification | 0/TBD | Not started | - |
