@@ -1,17 +1,13 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { getEngagementsWithContacts } from "@/lib/pipeline/queries";
+import { KanbanBoard } from "@/components/pipeline/kanban-board";
 
-export default function PipelinePage() {
+export default async function PipelinePage() {
+  const engagements = await getEngagementsWithContacts();
+
   return (
     <div>
       <h1 className="mb-6 text-2xl font-semibold">Pipeline</h1>
-      <Card>
-        <CardContent className="pt-6">
-          <p className="text-muted-foreground">
-            Kanban board with drag-and-drop engagement tracking coming in Phase
-            2.
-          </p>
-        </CardContent>
-      </Card>
+      <KanbanBoard engagements={engagements} />
     </div>
   );
 }
