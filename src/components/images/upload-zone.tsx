@@ -2,11 +2,12 @@
 
 import { useState, useCallback, useRef } from "react";
 import imageCompression from "browser-image-compression";
-import { Upload } from "lucide-react";
+import { Upload, Camera, ImageIcon } from "lucide-react";
 import { TagSelector } from "./tag-selector";
 import { UploadProgress } from "./upload-progress";
 import { uploadImageToStorage } from "@/lib/images/storage";
 import { insertImageRecords } from "@/lib/images/actions";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import type { ImageTag, UploadItem, UploadStatus } from "@/types/images";
 import { Button } from "@/components/ui/button";
 
@@ -16,11 +17,13 @@ interface UploadZoneProps {
 }
 
 export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) {
+  const isMobile = useIsMobile();
   const [items, setItems] = useState<UploadItem[]>([]);
   const [selectedTags, setSelectedTags] = useState<ImageTag[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isDragActive, setIsDragActive] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
 
   const updateItemStatus = useCallback(
     (id: string, status: UploadStatus, error?: string) => {
@@ -179,46 +182,79 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
 
   return (
     <div className="space-y-4">
-      {/* Drop zone */}
-      <div
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 transition-colors ${
-          isDragActive
-            ? "border-blue-500 bg-blue-50"
-            : "border-gray-300 bg-gray-50 hover:border-gray-400"
-        }`}
-        onClick={() => inputRef.current?.click()}
-      >
-        <Upload
-          className={`mb-3 h-8 w-8 ${
-            isDragActive ? "text-blue-500" : "text-gray-400"
+      {/* Mobile: camera + library buttons; Desktop: drag-and-drop zone */}
+      {isMobile ? (
+        <div className="flex gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            className="flex min-h-[56px] flex-1 flex-col gap-1"
+            onClick={() => cameraRef.current?.click()}
+          >
+            <Camera className="h-5 w-5" />
+            <span className="text-xs">Take Photo</span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="flex min-h-[56px] flex-1 flex-col gap-1"
+            onClick={() => inputRef.current?.click()}
+          >
+            <ImageIcon className="h-5 w-5" />
+            <span className="text-xs">Choose Photos</span>
+          </Button>
+        </div>
+      ) : (
+        <div
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 transition-colors ${
+            isDragActive
+              ? "border-blue-500 bg-blue-50"
+              : "border-gray-300 bg-gray-50 hover:border-gray-400"
           }`}
-        />
-        <p className="mb-1 text-sm font-medium text-gray-600">
-          Drag photos here or
-        </p>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            inputRef.current?.click();
-          }}
+          onClick={() => inputRef.current?.click()}
         >
-          Browse files
-        </Button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          className="hidden"
-          onChange={handleInputChange}
-        />
-      </div>
+          <Upload
+            className={`mb-3 h-8 w-8 ${
+              isDragActive ? "text-blue-500" : "text-gray-400"
+            }`}
+          />
+          <p className="mb-1 text-sm font-medium text-gray-600">
+            Drag photos here or
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              inputRef.current?.click();
+            }}
+          >
+            Browse files
+          </Button>
+        </div>
+      )}
+
+      {/* Hidden file inputs */}
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        className="hidden"
+        onChange={handleInputChange}
+      />
+      <input
+        ref={cameraRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={handleInputChange}
+      />
 
       {/* Tag selection */}
       <TagSelector
@@ -237,7 +273,7 @@ export function UploadZone({ engagementId, onUploadComplete }: UploadZoneProps) 
         <Button
           onClick={handleUpload}
           disabled={isUploading}
-          className="w-full"
+          className="min-h-[48px] w-full"
         >
           {isUploading
             ? "Uploading..."
