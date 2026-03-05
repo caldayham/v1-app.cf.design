@@ -126,7 +126,7 @@ export function TransactionList({
                   </td>
                   {isAdmin && (
                     <td className="py-3">
-                      <div className="flex justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                      <div className="flex justify-end gap-1 opacity-100 lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100">
                         <Button
                           variant="ghost"
                           size="sm"

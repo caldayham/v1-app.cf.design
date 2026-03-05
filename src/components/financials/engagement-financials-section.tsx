@@ -35,7 +35,7 @@ export function EngagementFinancialsSection({
             onClick={() => setFormOpen(true)}
             size="sm"
             variant="outline"
-            className="h-7 text-xs"
+            className="h-7 min-h-[44px] text-xs sm:min-h-0"
           >
             <Plus className="mr-1 h-3 w-3" />
             Add Transaction

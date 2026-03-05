@@ -109,7 +109,7 @@ export function TransactionForm({
                 value={selectedEngagement}
                 onValueChange={setSelectedEngagement}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full min-h-[44px]">
                   <SelectValue placeholder="Select engagement" />
                 </SelectTrigger>
                 <SelectContent>
@@ -131,6 +131,7 @@ export function TransactionForm({
               type="date"
               defaultValue={transaction?.transaction_date ?? today}
               required
+              className="min-h-[44px]"
             />
           </div>
 
@@ -143,6 +144,7 @@ export function TransactionForm({
               placeholder="e.g., Kitchen renovation invoice"
               defaultValue={transaction?.description ?? ""}
               required
+              className="min-h-[44px]"
             />
           </div>
 
@@ -157,6 +159,7 @@ export function TransactionForm({
               placeholder="0.00"
               defaultValue={transaction?.amount?.toString() ?? ""}
               required
+              className="min-h-[44px]"
             />
           </div>
 
@@ -188,15 +191,16 @@ export function TransactionForm({
             <p className="text-sm text-red-600">{error}</p>
           )}
 
-          <DialogFooter>
+          <DialogFooter className="flex-col sm:flex-row">
             <Button
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              className="w-full sm:w-auto"
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
               {isPending
                 ? "Saving..."
                 : isEdit
