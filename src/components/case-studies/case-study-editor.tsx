@@ -27,6 +27,7 @@ export function CaseStudyEditor({
 }: CaseStudyEditorProps) {
   const [blocks, setBlocks] = useState<Block[]>(caseStudy.content.blocks);
   const [title, setTitle] = useState(caseStudy.title);
+  const [status, setStatus] = useState(caseStudy.status);
   const [version, setVersion] = useState(caseStudy.content.version);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "unsaved">(
     "saved"
@@ -67,6 +68,28 @@ export function CaseStudyEditor({
     },
     [caseStudy.id, version]
   );
+
+  // Immediate save (for publish flow — save before publishing)
+  const handleImmediateSave = useCallback(async () => {
+    if (saveStatus === "unsaved") {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+        saveTimeoutRef.current = null;
+      }
+      setSaveStatus("saving");
+      try {
+        const newVersion = version + 1;
+        await saveCaseStudyContent(caseStudy.id, {
+          version: newVersion,
+          blocks: blocksRef.current,
+        });
+        setVersion(newVersion);
+        setSaveStatus("saved");
+      } catch {
+        setSaveStatus("unsaved");
+      }
+    }
+  }, [caseStudy.id, version, saveStatus]);
 
   // Handle blocks change
   const handleBlocksChange = useCallback(
@@ -213,6 +236,8 @@ export function CaseStudyEditor({
         onAddBlock={handleAddBlock}
         saveStatus={saveStatus}
         caseStudyId={caseStudy.id}
+        status={status}
+        onSave={handleImmediateSave}
       />
 
       <div className="mx-auto w-full max-w-3xl px-4 py-6">

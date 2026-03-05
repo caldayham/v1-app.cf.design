@@ -53,7 +53,11 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
           </p>
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>{blockCount} block{blockCount !== 1 ? "s" : ""}</span>
-            <span>Edited {formatDate(caseStudy.updated_at)}</span>
+            <span>
+              {caseStudy.status === "published" && caseStudy.published_at
+                ? `Published ${new Date(caseStudy.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
+                : `Edited ${formatDate(caseStudy.updated_at)}`}
+            </span>
           </div>
         </CardContent>
       </Card>
