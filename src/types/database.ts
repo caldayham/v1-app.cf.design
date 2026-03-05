@@ -327,6 +327,30 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string;
       };
+      get_engagement_financials: {
+        Args: { p_engagement_id: string };
+        Returns: {
+          engagement_id: string;
+          total_revenue: number;
+          total_costs: number;
+          margin: number;
+          margin_pct: number | null;
+          transaction_count: number;
+        }[];
+      };
+      get_portfolio_financials: {
+        Args: Record<string, never>;
+        Returns: {
+          engagement_id: string;
+          client_name: string;
+          project_type: string | null;
+          total_revenue: number;
+          total_costs: number;
+          margin: number;
+          margin_pct: number | null;
+          transaction_count: number;
+        }[];
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
