@@ -3,6 +3,7 @@
 import { useState, useOptimistic, startTransition } from "react";
 import { DragDropProvider } from "@dnd-kit/react";
 import { KanbanColumn } from "./kanban-column";
+import { CreateEngagementDialog } from "./create-engagement-dialog";
 import { updateEngagementStage } from "@/app/(dashboard)/pipeline/actions";
 import {
   PIPELINE_STAGES,
@@ -105,8 +106,9 @@ export function KanbanBoard({ engagements }: KanbanBoardProps) {
 
   return (
     <div>
-      {/* Filter bar */}
-      <div className="mb-4 flex flex-wrap gap-2">
+      {/* Header: filter bar + create button */}
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
         {PIPELINE_STAGES.map((stage) => (
           <button
             key={stage}
@@ -120,6 +122,8 @@ export function KanbanBoard({ engagements }: KanbanBoardProps) {
             {STAGE_LABELS[stage]}
           </button>
         ))}
+        </div>
+        <CreateEngagementDialog />
       </div>
 
       {/* Kanban columns */}
