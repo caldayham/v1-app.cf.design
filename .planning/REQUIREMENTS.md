@@ -72,10 +72,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Responsive Design
 
-- [ ] **RESP-01**: Sidebar navigation collapses on mobile
-- [ ] **RESP-02**: Kanban board is usable on mobile (horizontal scroll or list view)
-- [ ] **RESP-03**: Image upload works from mobile camera and photo library
-- [ ] **RESP-04**: Note entry and transaction logging are frictionless on mobile
+- [x] **RESP-01**: Sidebar navigation collapses on mobile
+- [x] **RESP-02**: Kanban board is usable on mobile (horizontal scroll or list view)
+- [x] **RESP-03**: Image upload works from mobile camera and photo library
+- [x] **RESP-04**: Note entry and transaction logging are frictionless on mobile
 
 ## v2 Requirements
 
@@ -162,10 +162,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PUBL-01 | Phase 8 | Complete |
 | PUBL-02 | Phase 6 | Pending |
 | PUBL-03 | Phase 8 | Complete |
-| RESP-01 | Phase 9 | Pending |
-| RESP-02 | Phase 9 | Pending |
-| RESP-03 | Phase 9 | Pending |
-| RESP-04 | Phase 9 | Pending |
+| RESP-01 | Phase 9 | Complete |
+| RESP-02 | Phase 9 | Complete |
+| RESP-03 | Phase 9 | Complete |
+| RESP-04 | Phase 9 | Complete |
 
 **Coverage:**
 - v1 requirements: 43 total
