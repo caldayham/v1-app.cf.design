@@ -5,6 +5,7 @@ import { requireAuth } from "@/lib/auth/roles";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { CaseStudyContent } from "@/types/case-studies";
+import { triggerRevalidation } from "@/lib/revalidation";
 
 function generateSlug(title: string): string {
   return title
@@ -92,4 +93,54 @@ export async function deleteCaseStudy(caseStudyId: string) {
 
   revalidatePath("/case-studies");
   redirect("/case-studies");
+}
+
+export async function publishCaseStudy(caseStudyId: string) {
+  await requireAuth();
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("case_studies")
+    .update({
+      status: "published",
+      published_at: new Date().toISOString(),
+    })
+    .eq("id", caseStudyId)
+    .select("slug")
+    .single();
+
+  if (error) throw error;
+
+  const slug = data.slug ?? "";
+  const revalidated = slug
+    ? await triggerRevalidation(slug)
+    : { success: false };
+
+  revalidatePath("/case-studies");
+  return { success: true as const, slug, revalidated: revalidated.success };
+}
+
+export async function unpublishCaseStudy(caseStudyId: string) {
+  await requireAuth();
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("case_studies")
+    .update({
+      status: "draft",
+      published_at: null,
+    })
+    .eq("id", caseStudyId)
+    .select("slug")
+    .single();
+
+  if (error) throw error;
+
+  const slug = data.slug ?? "";
+  const revalidated = slug
+    ? await triggerRevalidation(slug)
+    : { success: false };
+
+  revalidatePath("/case-studies");
+  return { success: true as const, slug, revalidated: revalidated.success };
 }
