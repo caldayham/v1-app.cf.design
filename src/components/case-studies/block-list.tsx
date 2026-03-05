@@ -40,10 +40,19 @@ export function BlockList({
 }: BlockListProps) {
   // Handle drag end for reordering
   const handleDragEnd = useCallback(
-    (event: { operation: { source: unknown } }) => {
+    (event: {
+      operation: {
+        source: { id: unknown; data?: unknown } | null;
+        target: { id: unknown; data?: unknown } | null;
+      };
+      canceled: boolean;
+    }) => {
       const { source } = event.operation;
-      if (isSortable(source)) {
-        const { index, initialIndex } = source.sortable;
+      if (source && isSortable(source as Parameters<typeof isSortable>[0])) {
+        const sortableSource = source as Parameters<typeof isSortable>[0] & {
+          sortable: { index: number; initialIndex: number };
+        };
+        const { index, initialIndex } = sortableSource.sortable;
         if (index !== initialIndex) {
           const newBlocks = [...blocks];
           const [moved] = newBlocks.splice(initialIndex, 1);
