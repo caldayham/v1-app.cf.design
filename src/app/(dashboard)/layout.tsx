@@ -12,7 +12,7 @@ export default async function DashboardLayout({
     <div className="flex h-screen">
       <Sidebar user={user} />
       <main className="flex-1 overflow-auto bg-[#F5F5F4]">
-        <div className="p-6 lg:p-8">{children}</div>
+        <div className="p-6 pl-16 lg:p-8">{children}</div>
       </main>
     </div>
   );
