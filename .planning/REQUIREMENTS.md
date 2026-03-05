@@ -146,7 +146,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IMGM-03 | Phase 3 | Pending |
 | IMGM-04 | Phase 3 | Pending |
 | IMGM-05 | Phase 3 | Pending |
-| IMGM-06 | Phase 3 | Pending |
+| IMGM-06 | Phase 8 | Pending |
 | IMGM-07 | Phase 3 | Pending |
 | FINC-01 | Phase 4 | Pending |
 | FINC-02 | Phase 4 | Pending |
@@ -159,13 +159,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CSED-05 | Phase 5 | Pending |
 | CSED-06 | Phase 5 | Pending |
 | CSED-07 | Phase 5 | Pending |
-| PUBL-01 | Phase 6 | Pending |
+| PUBL-01 | Phase 8 | Pending |
 | PUBL-02 | Phase 6 | Pending |
-| PUBL-03 | Phase 6 | Pending |
-| RESP-01 | Phase 7 | Pending |
-| RESP-02 | Phase 7 | Pending |
-| RESP-03 | Phase 7 | Pending |
-| RESP-04 | Phase 7 | Pending |
+| PUBL-03 | Phase 8 | Pending |
+| RESP-01 | Phase 9 | Pending |
+| RESP-02 | Phase 9 | Pending |
+| RESP-03 | Phase 9 | Pending |
+| RESP-04 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 43 total

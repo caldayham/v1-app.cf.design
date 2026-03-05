@@ -19,6 +19,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Case Study Builder** - Block-based editor with versioned JSONB content, image browsing, and draft save (completed 2026-03-05)
 - [ ] **Phase 6: Publishing** - Draft-to-published workflow with ISR revalidation to cf.design public site
 - [x] **Phase 7: Mobile Polish** - Mobile UX hardening across all primary workflows (completed 2026-03-05)
+- [ ] **Phase 8: Publishing & Image Fixes** - Fix ISR revalidation error handling and add EXIF taken_at extraction, verify Phase 6
+- [ ] **Phase 9: Mobile Verification** - Formal verification of Phase 7 mobile requirements
 
 ## Phase Details
 
@@ -101,10 +103,31 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Plans**: TBD
 
+### Phase 8: Publishing & Image Fixes
+**Goal**: Close code-level gaps in ISR revalidation and image sorting, then formally verify Phase 6 publishing requirements
+**Depends on**: Phase 6, Phase 3
+**Requirements**: PUBL-01, PUBL-03, IMGM-06
+**Gap Closure:** Closes gaps from audit
+**Success Criteria** (what must be TRUE):
+  1. PublishButton surfaces revalidation failures to the user (no silent success when ISR fails)
+  2. Image upload extracts EXIF taken_at date so photos sort by actual capture date
+  3. Phase 6 VERIFICATION.md exists confirming PUBL-01, PUBL-03 pass
+**Plans**: TBD
+
+### Phase 9: Mobile Verification
+**Goal**: Formally verify Phase 7 mobile requirements confirmed by integration checker
+**Depends on**: Phase 7
+**Requirements**: RESP-01, RESP-02, RESP-03, RESP-04
+**Gap Closure:** Closes gaps from audit
+**Success Criteria** (what must be TRUE):
+  1. Phase 7 VERIFICATION.md exists confirming RESP-01, RESP-02, RESP-03, RESP-04 pass
+  2. All mobile UX patterns verified against success criteria
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -115,3 +138,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 5. Case Study Builder | 0/TBD | Complete    | 2026-03-05 |
 | 6. Publishing | 0/TBD | Not started | - |
 | 7. Mobile Polish | 0/TBD | Complete    | 2026-03-05 |
+| 8. Publishing & Image Fixes | 0/TBD | Not started | - |
+| 9. Mobile Verification | 0/TBD | Not started | - |
