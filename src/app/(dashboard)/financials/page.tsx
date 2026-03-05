@@ -1,6 +1,8 @@
 import { getCurrentUser } from "@/lib/auth/roles";
 import { redirect } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
+import { createClient } from "@/lib/supabase/server";
+import { getPortfolioFinancials } from "@/lib/financials/queries";
+import { FinancialsPageClient } from "./financials-page-client";
 
 export default async function FinancialsPage() {
   const user = await getCurrentUser();
@@ -10,17 +12,25 @@ export default async function FinancialsPage() {
     redirect("/");
   }
 
+  const supabase = await createClient();
+
+  const [portfolioData, engagementsResult] = await Promise.all([
+    getPortfolioFinancials(),
+    supabase
+      .from("engagements")
+      .select("id, client_name")
+      .order("client_name"),
+  ]);
+
+  const engagements = (engagementsResult.data ?? []) as {
+    id: string;
+    client_name: string;
+  }[];
+
   return (
-    <div>
-      <h1 className="mb-6 text-2xl font-semibold">Financials</h1>
-      <Card>
-        <CardContent className="pt-6">
-          <p className="text-muted-foreground">
-            Per-project financial tracking and P&amp;L summary coming in Phase
-            4.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <FinancialsPageClient
+      portfolioData={portfolioData}
+      engagements={engagements}
+    />
   );
 }
