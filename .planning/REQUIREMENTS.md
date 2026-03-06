@@ -9,65 +9,65 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FOUN-01**: App initializes with Next.js App Router, Supabase client configured, and base layout (dark sidebar + light content area)
-- [ ] **FOUN-02**: Supabase database schema deployed with all core tables (engagements, contacts, engagement_notes, engagement_images, transactions, case_studies, users)
-- [ ] **FOUN-03**: RLS policies enforced on every table with role-based access (admin vs team member)
+- [x] **FOUN-01**: App initializes with Next.js App Router, Supabase client configured, and base layout (dark sidebar + light content area)
+- [x] **FOUN-02**: Supabase database schema deployed with all core tables (engagements, contacts, engagement_notes, engagement_images, transactions, case_studies, users)
+- [x] **FOUN-03**: RLS policies enforced on every table with role-based access (admin vs team member)
 
 ### Authentication
 
-- [ ] **AUTH-01**: Admin can invite team members via email
-- [ ] **AUTH-02**: User can log in with email and password via Supabase Auth
-- [ ] **AUTH-03**: User session persists across browser refresh
-- [ ] **AUTH-04**: Admin has full access; team members cannot publish case studies, view full financials, or manage settings
-- [ ] **AUTH-05**: Unauthenticated users are redirected to login
+- [x] **AUTH-01**: Admin can invite team members via email
+- [x] **AUTH-02**: User can log in with email and password via Supabase Auth
+- [x] **AUTH-03**: User session persists across browser refresh
+- [x] **AUTH-04**: Admin has full access; team members cannot publish case studies, view full financials, or manage settings
+- [x] **AUTH-05**: Unauthenticated users are redirected to login
 
 ### Pipeline
 
-- [ ] **PIPE-01**: User can view all engagements as a Kanban board organized by 6 stages (Interest, Consultation, Design, Build, Publication, Integration)
-- [ ] **PIPE-02**: User can create a new engagement with client name and contact info
-- [ ] **PIPE-03**: User can drag an engagement card between stages to advance or revert it
-- [ ] **PIPE-04**: Engagement cards show client name, project type, days in stage, and last activity
-- [ ] **PIPE-05**: User can filter engagements by stage
+- [x] **PIPE-01**: User can view all engagements as a Kanban board organized by 6 stages (Interest, Consultation, Design, Build, Publication, Integration)
+- [x] **PIPE-02**: User can create a new engagement with client name and contact info
+- [x] **PIPE-03**: User can drag an engagement card between stages to advance or revert it
+- [x] **PIPE-04**: Engagement cards show client name, project type, days in stage, and last activity
+- [x] **PIPE-05**: User can filter engagements by stage
 
 ### Engagement Detail
 
-- [ ] **ENGD-01**: User can view a detail page for any engagement with all linked data
-- [ ] **ENGD-02**: Detail page shows an auto-generated timeline of all activity (notes, uploads, stage changes, transactions)
-- [ ] **ENGD-03**: User can view and edit client information (name, phone, email, address)
-- [ ] **ENGD-04**: User can add timestamped notes to an engagement
-- [ ] **ENGD-05**: Detail page shows stage progression history with dates
+- [x] **ENGD-01**: User can view a detail page for any engagement with all linked data
+- [x] **ENGD-02**: Detail page shows an auto-generated timeline of all activity (notes, uploads, stage changes, transactions)
+- [x] **ENGD-03**: User can view and edit client information (name, phone, email, address)
+- [x] **ENGD-04**: User can add timestamped notes to an engagement
+- [x] **ENGD-05**: Detail page shows stage progression history with dates
 
 ### Image Management
 
-- [ ] **IMGM-01**: User can upload photos to a specific engagement from desktop or mobile
-- [ ] **IMGM-02**: User can bulk upload multiple photos at once (20-50 images)
-- [ ] **IMGM-03**: User can tag photos with categories (before, during, after, detail, overview, diagram, client-facing)
-- [ ] **IMGM-04**: User can view a gallery of all photos for an engagement with thumbnail grid
-- [ ] **IMGM-05**: User can filter gallery by tag
+- [x] **IMGM-01**: User can upload photos to a specific engagement from desktop or mobile
+- [x] **IMGM-02**: User can bulk upload multiple photos at once (20-50 images)
+- [x] **IMGM-03**: User can tag photos with categories (before, during, after, detail, overview, diagram, client-facing)
+- [x] **IMGM-04**: User can view a gallery of all photos for an engagement with thumbnail grid
+- [x] **IMGM-05**: User can filter gallery by tag
 - [x] **IMGM-06**: Photos are sorted by upload date / photo taken date
-- [ ] **IMGM-07**: Gallery handles 200+ images per project without performance degradation
+- [x] **IMGM-07**: Gallery handles 200+ images per project without performance degradation
 
 ### Financial Tracking
 
-- [ ] **FINC-01**: Admin can log financial transactions (invoices, material costs, labor, subcontractor payments) per engagement
-- [ ] **FINC-02**: Each transaction has date, description, amount, and category (revenue or cost)
-- [ ] **FINC-03**: Admin can view per-project P&L summary (total revenue vs total costs, margin)
-- [ ] **FINC-04**: Financial data uses precise decimal arithmetic (no floating point rounding)
+- [x] **FINC-01**: Admin can log financial transactions (invoices, material costs, labor, subcontractor payments) per engagement
+- [x] **FINC-02**: Each transaction has date, description, amount, and category (revenue or cost)
+- [x] **FINC-03**: Admin can view per-project P&L summary (total revenue vs total costs, margin)
+- [x] **FINC-04**: Financial data uses precise decimal arithmetic (no floating point rounding)
 
 ### Case Study Builder
 
-- [ ] **CSED-01**: Admin can create a new case study linked to an engagement
-- [ ] **CSED-02**: Editor supports block types: title/heading (H1-H3), body text (bold, underline, links), image with caption, quote/blockquote, container/columns (2-column layout)
-- [ ] **CSED-03**: Admin can drag-and-drop to reorder blocks
-- [ ] **CSED-04**: Image blocks suggest photos from the linked engagement's uploaded images
-- [ ] **CSED-05**: Admin can save a case study as draft
-- [ ] **CSED-06**: Admin can preview the case study before publishing
-- [ ] **CSED-07**: Block content stored as versioned JSONB in Supabase
+- [x] **CSED-01**: Admin can create a new case study linked to an engagement
+- [x] **CSED-02**: Editor supports block types: title/heading (H1-H3), body text (bold, underline, links), image with caption, quote/blockquote, container/columns (2-column layout)
+- [x] **CSED-03**: Admin can drag-and-drop to reorder blocks
+- [x] **CSED-04**: Image blocks suggest photos from the linked engagement's uploaded images
+- [x] **CSED-05**: Admin can save a case study as draft
+- [x] **CSED-06**: Admin can preview the case study before publishing
+- [x] **CSED-07**: Block content stored as versioned JSONB in Supabase
 
 ### Publishing
 
 - [x] **PUBL-01**: Admin can publish a case study, which saves content to Supabase and triggers ISR revalidation on cf.design
-- [ ] **PUBL-02**: Published case studies appear as statically generated pages on cf.design with full SEO (meta tags, structured data)
+- [~] **PUBL-02**: Published case studies appear as statically generated pages on cf.design with full SEO (meta tags, structured data) — *Moved to public site scope (`v3.material.cf.design`); admin app's ISR trigger responsibility fulfilled*
 - [x] **PUBL-03**: Admin can unpublish a case study (reverts to draft, triggers revalidation)
 
 ### Responsive Design
@@ -123,44 +123,44 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUN-01 | Phase 1 | Pending |
-| FOUN-02 | Phase 1 | Pending |
-| FOUN-03 | Phase 1 | Pending |
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
-| AUTH-05 | Phase 1 | Pending |
-| PIPE-01 | Phase 2 | Pending |
-| PIPE-02 | Phase 2 | Pending |
-| PIPE-03 | Phase 2 | Pending |
-| PIPE-04 | Phase 2 | Pending |
-| PIPE-05 | Phase 2 | Pending |
-| ENGD-01 | Phase 2 | Pending |
-| ENGD-02 | Phase 2 | Pending |
-| ENGD-03 | Phase 2 | Pending |
-| ENGD-04 | Phase 2 | Pending |
-| ENGD-05 | Phase 2 | Pending |
-| IMGM-01 | Phase 3 | Pending |
-| IMGM-02 | Phase 3 | Pending |
-| IMGM-03 | Phase 3 | Pending |
-| IMGM-04 | Phase 3 | Pending |
-| IMGM-05 | Phase 3 | Pending |
+| FOUN-01 | Phase 1 | Complete |
+| FOUN-02 | Phase 1 | Complete |
+| FOUN-03 | Phase 1 | Complete |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
+| AUTH-04 | Phase 1 | Complete |
+| AUTH-05 | Phase 1 | Complete |
+| PIPE-01 | Phase 2 | Complete |
+| PIPE-02 | Phase 2 | Complete |
+| PIPE-03 | Phase 2 | Complete |
+| PIPE-04 | Phase 2 | Complete |
+| PIPE-05 | Phase 2 | Complete |
+| ENGD-01 | Phase 2 | Complete |
+| ENGD-02 | Phase 2 | Complete |
+| ENGD-03 | Phase 2 | Complete |
+| ENGD-04 | Phase 2 | Complete |
+| ENGD-05 | Phase 2 | Complete |
+| IMGM-01 | Phase 3 | Complete |
+| IMGM-02 | Phase 3 | Complete |
+| IMGM-03 | Phase 3 | Complete |
+| IMGM-04 | Phase 3 | Complete |
+| IMGM-05 | Phase 3 | Complete |
 | IMGM-06 | Phase 8 | Complete |
-| IMGM-07 | Phase 3 | Pending |
-| FINC-01 | Phase 4 | Pending |
-| FINC-02 | Phase 4 | Pending |
-| FINC-03 | Phase 4 | Pending |
-| FINC-04 | Phase 4 | Pending |
-| CSED-01 | Phase 5 | Pending |
-| CSED-02 | Phase 5 | Pending |
-| CSED-03 | Phase 5 | Pending |
-| CSED-04 | Phase 5 | Pending |
-| CSED-05 | Phase 5 | Pending |
-| CSED-06 | Phase 5 | Pending |
-| CSED-07 | Phase 5 | Pending |
+| IMGM-07 | Phase 3 | Complete |
+| FINC-01 | Phase 4 | Complete |
+| FINC-02 | Phase 4 | Complete |
+| FINC-03 | Phase 4 | Complete |
+| FINC-04 | Phase 4 | Complete |
+| CSED-01 | Phase 5 | Complete |
+| CSED-02 | Phase 5 | Complete |
+| CSED-03 | Phase 5 | Complete |
+| CSED-04 | Phase 5 | Complete |
+| CSED-05 | Phase 5 | Complete |
+| CSED-06 | Phase 5 | Complete |
+| CSED-07 | Phase 5 | Complete |
 | PUBL-01 | Phase 8 | Complete |
-| PUBL-02 | Phase 6 | Pending |
+| PUBL-02 | Phase 6 | Out of scope (public site) |
 | PUBL-03 | Phase 8 | Complete |
 | RESP-01 | Phase 9 | Complete |
 | RESP-02 | Phase 9 | Complete |
@@ -169,9 +169,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 **Coverage:**
 - v1 requirements: 43 total
+- Complete: 42
+- Out of scope (public site): 1 (PUBL-02)
 - Mapped to phases: 43
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-04*
-*Last updated: 2026-03-04 — traceability populated by roadmapper*
+*Last updated: 2026-03-06 — checkboxes and traceability updated from v1.0 audit results*
